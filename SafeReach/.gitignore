@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+venv/
+.venv/
+safereach.db
+safereach.db-shm
+safereach.db-wal

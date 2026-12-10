@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: safereach
+    runtime: python
+    plan: free
+    rootDir: SafeReach
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 4 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: SAFEREACH_SECRET
+        generateValue: true
+      - key: SAFEREACH_ADMIN_PASSWORD
+        value: Admin@123
+      - key: SMS_GATEWAY_URL
+        value: https://api.sms-gate.app/3rdparty/v1
+      - key: SMS_GATEWAY_USERNAME
+        sync: false
+      - key: SMS_GATEWAY_PASSWORD
+        sync: false

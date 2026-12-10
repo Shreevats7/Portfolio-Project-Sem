@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Alert #{{ a.id }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('history') }}">← Alert history</a></p>
+<h1>{{ a.disaster_type }} – {{ a.location }}</h1>
+<p><span class="badge sev-{{ a.severity|lower }}">{{ a.severity }}</span>
+   <span class="badge">{{ alert_state(a) }}</span>
+   <span class="muted">Created {{ a.created_at }}{% if a.expires_at %} · Expires {{ a.expires_at }}{% endif %}</span></p>
+{% if a.nearest_shelter %}<p>Nearest shelter: <strong>{{ a.nearest_shelter }}</strong></p>{% endif %}
+
+<h2>Messages</h2>
+{% for t in translations %}
+  <div class="card"><strong>{{ LANGUAGES[t.language] }} – {{ t.title }}</strong><p>{{ t.message }}</p>
+  {% if t.safety_instructions %}<ul>{% for line in t.safety_instructions.split('\n') %}{% if line %}<li>{{ line }}</li>{% endif %}{% endfor %}</ul>{% endif %}</div>
+{% endfor %}
+
+<h2>SMS notifications</h2>
+{% if counts %}
+  <p>{% for status, n in counts.items() %}<span class="badge">{{ status }}: {{ n }}</span> {% endfor %}</p>
+{% else %}<p class="muted">No SMS were queued for this alert.</p>{% endif %}
+<p><a class="btn" href="{{ url_for('sms_reports') }}">Open SMS reports</a></p>
+{% endblock %}

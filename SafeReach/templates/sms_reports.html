@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}SMS Notification Reports{% endblock %}
+{% block content %}
+<h1>SMS Notification Reports</h1>
+
+<div class="card">
+  <h2>Android SMS gateway</h2>
+  <p>
+    Status: <span class="badge {{ 'ok' if configured else 'sev-high' }}">{{ 'Configured' if configured else 'Not configured' }}</span>
+    <span class="badge {{ 'ok' if worker else 'sev-high' }}">Queue worker: {{ 'running' if worker else 'stopped' }}</span>
+    {% if configured %}<span class="muted">{{ gateway_url }}</span>{% endif %}
+  </p>
+  <div class="actions">
+    <form method="post" action="{{ url_for('sms_test_connection') }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn btn-outline">Test connection</button></form>
+    <form method="post" action="{{ url_for('sms_test_send') }}" class="inline actions">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input name="phone" placeholder="Phone for a test SMS" inputmode="tel" required style="width:15rem">
+      <button class="btn">Send test SMS</button></form>
+  </div>
+  <p class="muted">"Gateway accepted" only means the phone took the request. A message counts as <strong>Delivered</strong> only when the phone reports a delivery report.</p>
+</div>
+
+{% for s in summary %}
+<div class="card">
+  <h2>{{ s.disaster_type }} – {{ s.location }} <span class="badge sev-{{ s.severity|lower }}">{{ s.severity }}</span></h2>
+  <p class="muted">Published {{ s.published_at or '–' }}</p>
+  <div class="grid stats">
+    <div>Total eligible users: <strong>{{ s.total }}</strong></div>
+    <div>Pending: <strong>{{ s.pending }}</strong></div>
+    <div>Gateway accepted: <strong>{{ s.accepted }}</strong></div>
+    <div>Failed: <strong>{{ s.failed }}</strong></div>
+    <div>Delivered: <strong>{{ s.delivered if s.delivered else 'Not confirmed' }}</strong></div>
+    {% if s.skipped %}<div>Skipped (alert ended): <strong>{{ s.skipped }}</strong></div>{% endif %}
+  </div>
+  <div class="actions">
+    {% if s.failed %}
+    <form method="post" action="{{ url_for('sms_retry', alert_id=s.id) }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn btn-red">Retry failed ({{ s.failed }})</button></form>
+    {% endif %}
+    {% if s.accepted %}
+    <form method="post" action="{{ url_for('sms_check', alert_id=s.id) }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn btn-outline">Check delivery reports</button></form>
+    {% endif %}
+  </div>
+  <details><summary>Recipients</summary>
+    <div class="table-wrap"><table>
+      <tr><th>Name</th><th>Phone</th><th>Status</th><th>Attempts</th><th>Last response</th></tr>
+      {% for q in details.get(s.id, []) %}
+      <tr><td>{{ q.name }}</td><td>{{ mask_phone(q.phone_number) }}</td>
+          <td><span class="badge {{ 'ok' if q.status == 'DELIVERED' else ('sev-high' if q.status == 'FAILED' else '') }}">{{ q.status }}</span></td>
+          <td>{{ q.attempts }}</td><td>{{ q.last_response or '–' }}</td></tr>
+      {% endfor %}
+    </table></div>
+  </details>
+</div>
+{% else %}
+<p class="card">No SMS have been queued yet. Register a citizen with SMS consent, then publish an alert.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Manage Shelters{% endblock %}
+{% block content %}
+<h1>Manage shelters</h1>
+<form method="post" action="{{ url_for('save_shelter') }}" class="card form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <input type="hidden" name="id" value="{{ edit.id if edit else '' }}">
+  <h2>{{ 'Edit shelter' if edit else 'Add shelter' }}</h2>
+  <label>Name <input name="name" required maxlength="100" value="{{ edit.name if edit else '' }}"></label>
+  <label>Address <input name="address" required maxlength="200" value="{{ edit.address if edit else '' }}"></label>
+  <div class="two">
+    <label>Latitude <input name="latitude" required inputmode="decimal" value="{{ edit.latitude if edit else '' }}"></label>
+    <label>Longitude <input name="longitude" required inputmode="decimal" value="{{ edit.longitude if edit else '' }}"></label>
+  </div>
+  <div class="two">
+    <label>Capacity (people) <input name="capacity" type="number" min="0" required value="{{ edit.capacity if edit else '' }}"></label>
+    <label>Status
+      <select name="status">
+        <option value="available" {{ 'selected' if edit and edit.status == 'available' }}>Available</option>
+        <option value="full" {{ 'selected' if edit and edit.status == 'full' }}>Full</option>
+      </select></label>
+  </div>
+  <label>Facilities (comma separated) <input name="facilities" maxlength="200" value="{{ edit.facilities if edit else '' }}"></label>
+  <label>Contact number <input name="contact" maxlength="20" value="{{ edit.contact if edit else '' }}"></label>
+  <div class="actions">
+    <button class="btn">{{ 'Save changes' if edit else 'Add shelter' }}</button>
+    {% if edit %}<a class="btn btn-outline" href="{{ url_for('admin_shelters') }}">Cancel</a>{% endif %}
+  </div>
+</form>
+
+<div class="table-wrap"><table>
+  <tr><th>Name</th><th>Address</th><th>Capacity</th><th>Status</th><th>Actions</th></tr>
+  {% for s in shelters %}
+  <tr>
+    <td>{{ s.name }}</td><td>{{ s.address }}</td><td>{{ s.capacity }}</td>
+    <td><span class="badge {{ 'ok' if s.status == 'available' else 'sev-high' }}">{{ s.status|capitalize }}</span></td>
+    <td class="actions">
+      <a class="btn btn-outline" href="{{ url_for('admin_shelters', edit=s.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('delete_shelter', shelter_id=s.id) }}" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="btn btn-danger" onclick="return confirm('Delete this shelter?')">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

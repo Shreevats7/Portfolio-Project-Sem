@@ -1,0 +1,11 @@
+<div class="toolbar">
+  <label class="lang-picker">🌐
+    <select id="lang" aria-label="Language">
+      {% for code, name in LANGUAGES.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}
+    </select>
+  </label>
+  <span id="net-badge" class="badge net"></span>
+  <button id="refresh-btn" class="btn btn-outline" data-i18n="refresh">Refresh</button>
+</div>
+<p id="sync-info" class="muted"></p>
+<p id="offline-note" class="flash warn" hidden></p>

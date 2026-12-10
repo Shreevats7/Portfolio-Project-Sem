@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}SafeReach – Shelter Map{% endblock %}
+{% block page %}map{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+{% endblock %}
+{% block content %}
+  {% include "_toolbar.html" %}
+  <h1 data-i18n="map_title">Nearby Emergency Shelters</h1>
+  <div id="map" aria-label="Shelter map"></div>
+  <div id="shelter-list" class="grid"></div>
+{% endblock %}

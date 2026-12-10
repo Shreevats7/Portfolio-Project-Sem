@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Alert History{% endblock %}
+{% block content %}
+<h1>Alert history</h1>
+{% if alerts %}
+<div class="table-wrap"><table>
+  <tr><th>#</th><th>Alert</th><th>Severity</th><th>Status</th><th>Created by</th><th>Published</th><th>Expires</th><th></th></tr>
+  {% for a in alerts %}
+  <tr>
+    <td>{{ a.id }}</td><td>{{ a.disaster_type }} – {{ a.location }}</td>
+    <td><span class="badge sev-{{ a.severity|lower }}">{{ a.severity }}</span></td>
+    <td>{{ alert_state(a) }}</td><td>{{ a.username }}</td>
+    <td>{{ a.published_at or '–' }}</td><td>{{ a.expires_at or '–' }}</td>
+    <td><a href="{{ url_for('alert_admin', alert_id=a.id) }}">Open</a></td>
+  </tr>
+  {% endfor %}
+</table></div>
+{% else %}<p class="card">No alerts yet.</p>{% endif %}
+{% endblock %}

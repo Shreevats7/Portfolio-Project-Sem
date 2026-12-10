@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}SafeReach – Alerts{% endblock %}
+{% block page %}home{% endblock %}
+{% block content %}
+  {% include "_toolbar.html" %}
+  <h1 data-i18n="active_alerts">Active Alerts</h1>
+  <div id="alerts"></div>
+  <h2 data-i18n="safety_title">Safety Instructions</h2>
+  <div id="safety"></div>
+{% endblock %}

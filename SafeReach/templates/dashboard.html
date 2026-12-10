@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h1>Admin dashboard</h1>
+{% if not gateway_ok %}
+<p class="flash warn">The SMS gateway is not configured. Alerts still publish, but SMS will wait in the queue. See the README (Android SMS Gateway setup).</p>
+{% endif %}
+<div class="grid stats">
+  <div class="card"><strong class="big">{{ stats.active }}</strong> active alerts</div>
+  <div class="card"><strong class="big">{{ stats.optin }} / {{ stats.citizens }}</strong> citizens opted in to SMS</div>
+  <div class="card"><strong class="big">{{ stats.pending }}</strong> SMS pending · <strong>{{ stats.failed }}</strong> failed</div>
+  <div class="card"><strong class="big">{{ stats.shelters }}</strong> shelters</div>
+</div>
+<p class="actions">
+  <a class="btn btn-red" href="{{ url_for('create_alert') }}">Create alert</a>
+  <a class="btn" href="{{ url_for('sms_reports') }}">SMS reports</a>
+  <a class="btn btn-outline" href="{{ url_for('admin_users') }}">Citizens</a>
+  <a class="btn btn-outline" href="{{ url_for('admin_shelters') }}">Shelters</a>
+  <a class="btn btn-outline" href="{{ url_for('history') }}">Alert history</a>
+</p>
+
+<h2>Active alerts</h2>
+{% if active %}
+<div class="table-wrap"><table>
+  <tr><th>Alert</th><th>Severity</th><th>Expires</th><th>Actions</th></tr>
+  {% for a in active %}
+  <tr>
+    <td>{{ a.disaster_type }} – {{ a.location }}</td>
+    <td><span class="badge sev-{{ a.severity|lower }}">{{ a.severity }}</span></td>
+    <td>{{ a.expires_at }}</td>
+    <td class="actions">
+      <a class="btn btn-outline" href="{{ url_for('alert_admin', alert_id=a.id) }}">Open</a>
+      <a class="btn btn-outline" href="{{ url_for('edit_alert', alert_id=a.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('expire_alert', alert_id=a.id) }}" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="btn btn-danger" onclick="return confirm('Expire this alert now?')">Expire now</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table></div>
+{% else %}<p class="card">No active alerts. <a href="{{ url_for('create_alert') }}">Create one</a>.</p>{% endif %}
+
+{% if drafts %}
+<h2>Drafts</h2>
+<div class="table-wrap"><table>
+  <tr><th>Alert</th><th>Severity</th><th>Actions</th></tr>
+  {% for a in drafts %}
+  <tr>
+    <td>{{ a.disaster_type }} – {{ a.location }}</td>
+    <td><span class="badge sev-{{ a.severity|lower }}">{{ a.severity }}</span></td>
+    <td class="actions">
+      <a class="btn btn-outline" href="{{ url_for('edit_alert', alert_id=a.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('publish_alert', alert_id=a.id) }}" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn btn-red">Publish</button></form>
+      <form method="post" action="{{ url_for('delete_alert', alert_id=a.id) }}" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn btn-danger">Delete</button></form>
+    </td>
+  </tr>
+  {% endfor %}
+</table></div>
+{% endif %}
+{% endblock %}

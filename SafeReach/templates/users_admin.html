@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Registered citizens{% endblock %}
+{% block content %}
+<h1>Registered citizens</h1>
+<p class="muted">Only citizens who tick the SMS consent box receive alert SMS.</p>
+{% if users %}
+<div class="table-wrap"><table>
+  <tr><th>Name</th><th>Mobile</th><th>Language</th><th>SMS consent</th><th>Registered</th></tr>
+  {% for u in users %}
+  <tr><td>{{ u.name }}</td><td>{{ mask_phone(u.mobile_number) }}</td><td>{{ LANGUAGES[u.preferred_language] }}</td>
+      <td><span class="badge {{ 'ok' if u.sms_opt_in else '' }}">{{ 'Yes' if u.sms_opt_in else 'No' }}</span></td><td>{{ u.created_at }}</td></tr>
+  {% endfor %}
+</table></div>
+{% else %}<p class="card">Nobody has registered yet. Share the <a href="{{ url_for('register') }}">registration page</a>.</p>{% endif %}
+{% endblock %}

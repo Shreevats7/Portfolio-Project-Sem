@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Register – SafeReach{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h1>Register</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Name <input name="name" required maxlength="60" autocomplete="name" value="{{ form.get('name', '') }}"></label>
+    <label>Mobile number <input name="mobile" required inputmode="tel" placeholder="9876543210 or +919876543210" autocomplete="tel" value="{{ form.get('mobile', '') }}"></label>
+    <label>Password (at least 8 characters) <input type="password" name="password" required minlength="8" autocomplete="new-password"></label>
+    <label>Preferred language
+      <select name="language">
+        {% for code, name in LANGUAGES.items() %}<option value="{{ code }}" {{ 'selected' if form.get('language') == code }}>{{ name }}</option>{% endfor %}
+      </select></label>
+    <label class="check consent"><input type="checkbox" name="sms_opt_in" value="1" {{ 'checked' if form.get('sms_opt_in') }}>
+      I agree to receive disaster alert SMS messages on this number. (Your operator's normal SMS rates may apply. You can change this later in your account.)</label>
+    <button class="btn btn-block">Create account</button>
+  </form>
+  <p class="muted">Already registered? <a href="{{ url_for('citizen_login') }}">Log in</a></p>
+</div>
+{% endblock %}

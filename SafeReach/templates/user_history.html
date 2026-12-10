@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Alert history – SafeReach{% endblock %}
+{% block content %}
+<h1 data-i18n="history_title">Alert History</h1>
+<p class="muted">
+  {% for code, name in LANGUAGES.items() %}<a href="{{ url_for('public_history', lang=code) }}"{% if code == lang %} class="active-lang"{% endif %}>{{ name }}</a> {% endfor %}
+</p>
+{% for it in items %}
+  <article class="card sev-{{ it.alert.severity|lower }}">
+    <div class="row"><span class="badge sev-{{ it.alert.severity|lower }}">{{ SEVERITY_LABELS[it.alert.severity][lang] if it.alert.severity in SEVERITY_LABELS else it.alert.severity }}</span>
+      <small class="muted">{{ it.state }} · {{ it.alert.published_at }}</small></div>
+    <h3>{{ it.tr.title if it.tr else it.alert.disaster_type }}</h3>
+    <p class="muted">📍 {{ it.alert.location }}</p>
+    {% if it.tr %}<p>{{ it.tr.message }}</p>{% endif %}
+  </article>
+{% else %}
+  <p class="card">No alerts have been published yet.</p>
+{% endfor %}
+{% endblock %}

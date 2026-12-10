@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}My account – SafeReach{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h1>My account</h1>
+  <p class="muted">Mobile number: {{ mask_phone(user.mobile_number) }}</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Name <input name="name" required maxlength="60" value="{{ user.name or '' }}"></label>
+    <label>Preferred language
+      <select name="language">
+        {% for code, name in LANGUAGES.items() %}<option value="{{ code }}" {{ 'selected' if user.preferred_language == code }}>{{ name }}</option>{% endfor %}
+      </select></label>
+    <label class="check consent"><input type="checkbox" name="sms_opt_in" value="1" {{ 'checked' if user.sms_opt_in }}>
+      Send me disaster alert SMS messages.</label>
+    <button class="btn btn-block">Save</button>
+  </form>
+</div>
+{% endblock %}

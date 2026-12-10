@@ -1,0 +1,60 @@
+:root{--red:#c62828;--red-dark:#8e1b1b;--green:#2e7d32;--blue:#1565c0;--amber:#b26a00;
+--bg:#f4f5f7;--card:#fff;--text:#1d2330;--muted:#5d6678;--line:#dde1e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 "Segoe UI","Noto Sans","Noto Sans Kannada","Noto Sans Devanagari",system-ui,sans-serif}
+h1{font-size:1.7rem;margin:.4em 0}h2{font-size:1.25rem;margin:1.4em 0 .5em}
+a{color:var(--blue)}
+.topbar{background:#fff;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:.7rem 1.2rem;position:sticky;top:0;z-index:5}
+.brand{font-weight:800;font-size:1.3rem;color:var(--red);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+nav a{text-decoration:none;font-weight:600}
+.page{max-width:980px;margin:0 auto;padding:1rem 1.2rem 3rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;margin:.8rem 0}
+.narrow{max-width:420px;margin:2rem auto}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:2px solid var(--blue);border-radius:8px;padding:.6rem 1.1rem;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btn-red{background:var(--red);border-color:var(--red)}
+.btn-danger{background:#fff;color:var(--red);border-color:var(--red)}
+.btn-outline{background:#fff;color:var(--blue)}
+.btn-block{width:100%;margin-top:.6rem}
+.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #90caf9;outline-offset:2px}
+.linkbtn{background:none;border:0;color:var(--blue);font:inherit;font-weight:600;cursor:pointer;padding:0}
+.inline{display:inline;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.muted{color:var(--muted);font-size:.95rem}
+.badge{display:inline-block;background:#e8eaf0;border-radius:999px;padding:.1rem .7rem;font-size:.9rem;font-weight:700}
+.badge.ok,.badge.net.online{background:#e3f4e5;color:var(--green)}
+.badge.net.offline{background:#fdecea;color:var(--red)}
+.sev-low{background:#e3effc;color:var(--blue)}.sev-medium{background:#fff1d6;color:var(--amber)}
+.sev-high{background:#fdecea;color:var(--red)}.sev-critical{background:var(--red);color:#fff}
+article.card{border-left:8px solid var(--line)}
+article.sev-low{border-left-color:var(--blue)}article.sev-medium{border-left-color:var(--amber)}
+article.sev-high{border-left-color:var(--red)}article.sev-critical{border-left-color:var(--red-dark);background:#fff6f5}
+article h3{margin:.5rem 0 .2rem;font-size:1.3rem}
+.row{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;align-items:center}
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+select,input,textarea{font:inherit;padding:.55rem .7rem;border:1px solid #b9c0cd;border-radius:8px;background:#fff;width:100%}
+.toolbar select{width:auto}
+label{display:block;font-weight:600;margin:.7rem 0}
+label input,label select,label textarea{margin-top:.25rem;font-weight:400}
+.check{display:inline-block;margin-right:1.2rem}.check input{width:auto}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:.8rem 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form{max-width:640px}
+.flash{padding:.7rem 1rem;border-radius:8px;margin:.8rem 0}
+.flash.ok{background:#e3f4e5;color:#1b5e20}.flash.error{background:#fdecea;color:var(--red-dark)}.flash.warn{background:#fff1d6;color:#7a4a00}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.big{font-size:2rem;display:block}
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f0f2f6}
+#map{height:420px;border-radius:10px;border:1px solid var(--line);background:#e9ecf1}
+.shelter.available{border-left:8px solid var(--green)}.shelter.full{border-left:8px solid #9aa2b1}
+.dist{color:var(--green);font-weight:700}
+details.card summary{cursor:pointer;font-weight:700}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:#1d2330;color:#fff;padding:.7rem 1.1rem;border-radius:8px;z-index:20;max-width:90%}
+@media(max-width:560px){.two{grid-template-columns:1fr}body{font-size:16px}}
+.consent{font-weight:400;line-height:1.4}.consent input{width:auto;margin-right:.4rem}
+.active-lang{font-weight:800}
+details.card ul{margin:.5rem 0 0}
+.shelter-line{font-weight:600}
